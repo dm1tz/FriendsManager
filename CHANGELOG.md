@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.0](https://github.com/dm1tz/FriendsManager/compare/0.4.2...1.0.0) (2026-11-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* requires ASF V7
+
+### Features
+
+* adapt to ASF V7.0.0.10 ([2c0bf9a](https://github.com/dm1tz/FriendsManager/commit/2c0bf9a3eb7c76945f93a8cd413ef128eb2d74a6))
+
 ## [0.4.2](https://github.com/dm1tz/FriendsManager/compare/0.4.1...0.4.2) (2026-10-02)
 
 
