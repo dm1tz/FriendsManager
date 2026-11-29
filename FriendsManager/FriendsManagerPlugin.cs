@@ -3,22 +3,23 @@ using ArchiSteamFarm.Steam;
 using SteamKit2;
 using System.ComponentModel;
 using System.Composition;
+using System.Threading;
 using System.Threading.Tasks;
 using System;
 
 namespace FriendsManager;
 
 [Export(typeof(IPlugin))]
-internal sealed class FriendsManagerPlugin : IGitHubPluginUpdates, IBotCommand2 {
+internal sealed class FriendsManagerPlugin : IGitHubPluginUpdates, IBotCommand {
 	public string Name => nameof(FriendsManagerPlugin);
 	public string RepositoryName => "dm1tz/FriendsManager";
 	public Version Version => typeof(FriendsManagerPlugin).Assembly.GetName().Version ?? throw new InvalidOperationException(nameof(Version));
 
-	public async Task<string?> OnBotCommand(Bot bot, EAccess access, string message, string[] args, ulong steamID = 0) {
+	public async Task<string?> OnBotCommand(Bot bot, EBotUserAccess access, string message, string[] args, ulong steamID = 0, CancellationToken cancellationToken = default) {
 		ArgumentNullException.ThrowIfNull(bot);
 
 		if (!Enum.IsDefined(access)) {
-			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EAccess));
+			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EBotUserAccess));
 		}
 
 		ArgumentException.ThrowIfNullOrEmpty(message);
@@ -34,5 +35,5 @@ internal sealed class FriendsManagerPlugin : IGitHubPluginUpdates, IBotCommand2 
 		return await Commands.OnBotCommand(bot, access, args, steamID).ConfigureAwait(false);
 	}
 
-	public Task OnLoaded() => Task.CompletedTask;
+	public Task OnLoaded(CancellationToken cancellationToken = default) => Task.CompletedTask;
 }

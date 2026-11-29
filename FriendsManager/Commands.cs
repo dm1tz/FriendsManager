@@ -17,11 +17,11 @@ namespace FriendsManager;
 
 internal static class Commands {
 	private static readonly string[] TableHeader = ["SteamID", "Profile Name"];
-	internal static async Task<string?> OnBotCommand(Bot bot, EAccess access, string[] args, ulong steamID = 0) {
+	internal static async Task<string?> OnBotCommand(Bot bot, EBotUserAccess access, string[] args, ulong steamID = 0) {
 		ArgumentNullException.ThrowIfNull(bot);
 
 		if (!Enum.IsDefined(access)) {
-			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EAccess));
+			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EBotUserAccess));
 		}
 
 		if ((args == null) || (args.Length == 0)) {
@@ -127,9 +127,9 @@ internal static class Commands {
 			.Select(i => steamFriends.GetFriendByIndex(i))
 			.Where(friendID => steamFriends.GetFriendRelationship(friendID) == relationship)];
 
-	private static string? ResponseFriendCode(EAccess access, Bot bot) {
-		if (access < EAccess.FamilySharing) {
-			return access > EAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
+	private static string? ResponseFriendCode(EBotUserAccess access, Bot bot) {
+		if (access < EBotUserAccess.FamilySharing) {
+			return access > EBotUserAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
 		}
 
 		if (!bot.IsConnectedAndLoggedOn) {
@@ -139,9 +139,9 @@ internal static class Commands {
 		return bot.Commands.FormatBotResponse(PluginLocale.Strings.FormatBotFriendCode(new SteamID(bot.SteamID).AccountID));
 	}
 
-	private static async Task<string?> ResponseFriendCode(EAccess access, string botNames, ulong steamID = 0) {
+	private static async Task<string?> ResponseFriendCode(EBotUserAccess access, string botNames, ulong steamID = 0) {
 		if (!Enum.IsDefined(access)) {
-			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EAccess));
+			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EBotUserAccess));
 		}
 
 		ArgumentException.ThrowIfNullOrEmpty(botNames);
@@ -153,7 +153,7 @@ internal static class Commands {
 		HashSet<Bot>? bots = Bot.GetBots(botNames);
 
 		if ((bots == null) || (bots.Count == 0)) {
-			return access >= EAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
+			return access >= EBotUserAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
 		}
 
 		IList<string?> results = await Utilities.InParallel(bots.Select(bot => Task.Run(() => ResponseFriendCode(Interaction.Commands.GetProxyAccess(bot, access, steamID), bot)))).ConfigureAwait(false);
@@ -163,9 +163,9 @@ internal static class Commands {
 		return responses.Count > 0 ? string.Join(Environment.NewLine, responses) : null;
 	}
 
-	private static string? ResponseFriends(EAccess access, Bot bot) {
-		if (access < EAccess.FamilySharing) {
-			return access > EAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
+	private static string? ResponseFriends(EBotUserAccess access, Bot bot) {
+		if (access < EBotUserAccess.FamilySharing) {
+			return access > EBotUserAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
 		}
 
 		if (!bot.IsConnectedAndLoggedOn) {
@@ -191,9 +191,9 @@ internal static class Commands {
 		return bot.Commands.FormatBotResponse(result);
 	}
 
-	private static async Task<string?> ResponseFriends(EAccess access, string botNames, ulong steamID = 0) {
+	private static async Task<string?> ResponseFriends(EBotUserAccess access, string botNames, ulong steamID = 0) {
 		if (!Enum.IsDefined(access)) {
-			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EAccess));
+			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EBotUserAccess));
 		}
 
 		ArgumentException.ThrowIfNullOrEmpty(botNames);
@@ -205,7 +205,7 @@ internal static class Commands {
 		HashSet<Bot>? bots = Bot.GetBots(botNames);
 
 		if ((bots == null) || (bots.Count == 0)) {
-			return access >= EAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
+			return access >= EBotUserAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
 		}
 
 		IList<string?> results = await Utilities.InParallel(bots.Select(bot => Task.Run(() => ResponseFriends(Interaction.Commands.GetProxyAccess(bot, access, steamID), bot)))).ConfigureAwait(false);
@@ -215,9 +215,9 @@ internal static class Commands {
 		return responses.Count > 0 ? string.Join(Environment.NewLine, responses) : null;
 	}
 
-	private static string? ResponseSentInvites(EAccess access, Bot bot) {
-		if (access < EAccess.FamilySharing) {
-			return access > EAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
+	private static string? ResponseSentInvites(EBotUserAccess access, Bot bot) {
+		if (access < EBotUserAccess.FamilySharing) {
+			return access > EBotUserAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
 		}
 
 		if (!bot.IsConnectedAndLoggedOn) {
@@ -243,9 +243,9 @@ internal static class Commands {
 		return bot.Commands.FormatBotResponse(result);
 	}
 
-	private static async Task<string?> ResponseSentInvites(EAccess access, string botNames, ulong steamID = 0) {
+	private static async Task<string?> ResponseSentInvites(EBotUserAccess access, string botNames, ulong steamID = 0) {
 		if (!Enum.IsDefined(access)) {
-			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EAccess));
+			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EBotUserAccess));
 		}
 
 		ArgumentException.ThrowIfNullOrEmpty(botNames);
@@ -257,7 +257,7 @@ internal static class Commands {
 		HashSet<Bot>? bots = Bot.GetBots(botNames);
 
 		if ((bots == null) || (bots.Count == 0)) {
-			return access >= EAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
+			return access >= EBotUserAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
 		}
 
 		IList<string?> results = await Utilities.InParallel(bots.Select(bot => Task.Run(() => ResponseSentInvites(Interaction.Commands.GetProxyAccess(bot, access, steamID), bot)))).ConfigureAwait(false);
@@ -267,9 +267,9 @@ internal static class Commands {
 		return responses.Count > 0 ? string.Join(Environment.NewLine, responses) : null;
 	}
 
-	private static string? ResponseReceivedInvites(EAccess access, Bot bot) {
-		if (access < EAccess.FamilySharing) {
-			return access > EAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
+	private static string? ResponseReceivedInvites(EBotUserAccess access, Bot bot) {
+		if (access < EBotUserAccess.FamilySharing) {
+			return access > EBotUserAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
 		}
 
 		if (!bot.IsConnectedAndLoggedOn) {
@@ -295,9 +295,9 @@ internal static class Commands {
 		return bot.Commands.FormatBotResponse(result);
 	}
 
-	private static async Task<string?> ResponseReceivedInvites(EAccess access, string botNames, ulong steamID = 0) {
+	private static async Task<string?> ResponseReceivedInvites(EBotUserAccess access, string botNames, ulong steamID = 0) {
 		if (!Enum.IsDefined(access)) {
-			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EAccess));
+			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EBotUserAccess));
 		}
 
 		ArgumentException.ThrowIfNullOrEmpty(botNames);
@@ -309,7 +309,7 @@ internal static class Commands {
 		HashSet<Bot>? bots = Bot.GetBots(botNames);
 
 		if ((bots == null) || (bots.Count == 0)) {
-			return access >= EAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
+			return access >= EBotUserAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
 		}
 
 		IList<string?> results = await Utilities.InParallel(bots.Select(bot => Task.Run(() => ResponseReceivedInvites(Interaction.Commands.GetProxyAccess(bot, access, steamID), bot)))).ConfigureAwait(false);
@@ -319,11 +319,11 @@ internal static class Commands {
 		return responses.Count > 0 ? string.Join(Environment.NewLine, responses) : null;
 	}
 
-	private static async Task<string?> ResponseSendInvite(EAccess access, Bot bot, string targetsText) {
+	private static async Task<string?> ResponseSendInvite(EBotUserAccess access, Bot bot, string targetsText) {
 		ArgumentException.ThrowIfNullOrEmpty(targetsText);
 
-		if (access < EAccess.Master) {
-			return access > EAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
+		if (access < EBotUserAccess.Master) {
+			return access > EBotUserAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
 		}
 
 		if (!bot.IsConnectedAndLoggedOn) {
@@ -351,9 +351,9 @@ internal static class Commands {
 		return bot.Commands.FormatBotResponse(PluginLocale.Strings.FormatBotAddedFriends(successCount, steamIDs.Count));
 	}
 
-	private static async Task<string?> ResponseSendInvite(EAccess access, string botNames, string targetsText, ulong steamID = 0) {
+	private static async Task<string?> ResponseSendInvite(EBotUserAccess access, string botNames, string targetsText, ulong steamID = 0) {
 		if (!Enum.IsDefined(access)) {
-			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EAccess));
+			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EBotUserAccess));
 		}
 
 		ArgumentException.ThrowIfNullOrEmpty(botNames);
@@ -365,7 +365,7 @@ internal static class Commands {
 		HashSet<Bot>? bots = Bot.GetBots(botNames);
 
 		if ((bots == null) || (bots.Count == 0)) {
-			return access >= EAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
+			return access >= EBotUserAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
 		}
 
 		IList<string?> results = await Utilities.InParallel(bots.Select(bot => ResponseSendInvite(Interaction.Commands.GetProxyAccess(bot, access, steamID), bot, targetsText))).ConfigureAwait(false);
@@ -375,11 +375,11 @@ internal static class Commands {
 		return responses.Count > 0 ? string.Join(Environment.NewLine, responses) : null;
 	}
 
-	private static async Task<string?> ResponseRemoveFriend(EAccess access, Bot bot, string targetsText) {
+	private static async Task<string?> ResponseRemoveFriend(EBotUserAccess access, Bot bot, string targetsText) {
 		ArgumentException.ThrowIfNullOrEmpty(targetsText);
 
-		if (access < EAccess.Master) {
-			return access > EAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
+		if (access < EBotUserAccess.Master) {
+			return access > EBotUserAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
 		}
 
 		if (!bot.IsConnectedAndLoggedOn) {
@@ -415,9 +415,9 @@ internal static class Commands {
 		return bot.Commands.FormatBotResponse(result);
 	}
 
-	private static async Task<string?> ResponseRemoveFriend(EAccess access, string botNames, string targetsText, ulong steamID = 0) {
+	private static async Task<string?> ResponseRemoveFriend(EBotUserAccess access, string botNames, string targetsText, ulong steamID = 0) {
 		if (!Enum.IsDefined(access)) {
-			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EAccess));
+			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EBotUserAccess));
 		}
 
 		ArgumentException.ThrowIfNullOrEmpty(botNames);
@@ -429,7 +429,7 @@ internal static class Commands {
 		HashSet<Bot>? bots = Bot.GetBots(botNames);
 
 		if ((bots == null) || (bots.Count == 0)) {
-			return access >= EAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
+			return access >= EBotUserAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
 		}
 
 		IList<string?> results = await Utilities.InParallel(bots.Select(bot => ResponseRemoveFriend(Interaction.Commands.GetProxyAccess(bot, access, steamID), bot, targetsText))).ConfigureAwait(false);
@@ -439,9 +439,9 @@ internal static class Commands {
 		return responses.Count > 0 ? string.Join(Environment.NewLine, responses) : null;
 	}
 
-	private static async Task<string?> ResponseRemoveAllFriends(EAccess access, Bot bot) {
-		if (access < EAccess.Master) {
-			return access > EAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
+	private static async Task<string?> ResponseRemoveAllFriends(EBotUserAccess access, Bot bot) {
+		if (access < EBotUserAccess.Master) {
+			return access > EBotUserAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
 		}
 
 		if (!bot.IsConnectedAndLoggedOn) {
@@ -465,9 +465,9 @@ internal static class Commands {
 		return bot.Commands.FormatBotResponse(PluginLocale.Strings.FormatBotRemovedFriends(successCount, friends.Count));
 	}
 
-	private static async Task<string?> ResponseRemoveAllFriends(EAccess access, string botNames, ulong steamID = 0) {
+	private static async Task<string?> ResponseRemoveAllFriends(EBotUserAccess access, string botNames, ulong steamID = 0) {
 		if (!Enum.IsDefined(access)) {
-			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EAccess));
+			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EBotUserAccess));
 		}
 
 		ArgumentException.ThrowIfNullOrEmpty(botNames);
@@ -479,7 +479,7 @@ internal static class Commands {
 		HashSet<Bot>? bots = Bot.GetBots(botNames);
 
 		if ((bots == null) || (bots.Count == 0)) {
-			return access >= EAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
+			return access >= EBotUserAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
 		}
 
 		IList<string?> results = await Utilities.InParallel(bots.Select(bot => ResponseRemoveAllFriends(Interaction.Commands.GetProxyAccess(bot, access, steamID), bot))).ConfigureAwait(false);
@@ -489,11 +489,11 @@ internal static class Commands {
 		return responses.Count > 0 ? string.Join(Environment.NewLine, responses) : null;
 	}
 
-	private static async Task<string?> ResponseAcceptInvite(EAccess access, Bot bot, string targetsText) {
+	private static async Task<string?> ResponseAcceptInvite(EBotUserAccess access, Bot bot, string targetsText) {
 		ArgumentException.ThrowIfNullOrEmpty(targetsText);
 
-		if (access < EAccess.Master) {
-			return access > EAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
+		if (access < EBotUserAccess.Master) {
+			return access > EBotUserAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
 		}
 
 		if (!bot.IsConnectedAndLoggedOn) {
@@ -521,9 +521,9 @@ internal static class Commands {
 		return bot.Commands.FormatBotResponse(PluginLocale.Strings.FormatBotAcceptedInvites(successCount, receivedInvites.Count));
 	}
 
-	private static async Task<string?> ResponseAcceptInvite(EAccess access, string botNames, string targetsText, ulong steamID = 0) {
+	private static async Task<string?> ResponseAcceptInvite(EBotUserAccess access, string botNames, string targetsText, ulong steamID = 0) {
 		if (!Enum.IsDefined(access)) {
-			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EAccess));
+			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EBotUserAccess));
 		}
 
 		ArgumentException.ThrowIfNullOrEmpty(botNames);
@@ -535,7 +535,7 @@ internal static class Commands {
 		HashSet<Bot>? bots = Bot.GetBots(botNames);
 
 		if ((bots == null) || (bots.Count == 0)) {
-			return access >= EAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
+			return access >= EBotUserAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
 		}
 
 		IList<string?> results = await Utilities.InParallel(bots.Select(bot => ResponseAcceptInvite(Interaction.Commands.GetProxyAccess(bot, access, steamID), bot, targetsText))).ConfigureAwait(false);
@@ -545,9 +545,9 @@ internal static class Commands {
 		return responses.Count > 0 ? string.Join(Environment.NewLine, responses) : null;
 	}
 
-	private static async Task<string?> ResponseAcceptAllInvites(EAccess access, Bot bot) {
-		if (access < EAccess.Master) {
-			return access > EAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
+	private static async Task<string?> ResponseAcceptAllInvites(EBotUserAccess access, Bot bot) {
+		if (access < EBotUserAccess.Master) {
+			return access > EBotUserAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
 		}
 
 		if (!bot.IsConnectedAndLoggedOn) {
@@ -571,9 +571,9 @@ internal static class Commands {
 		return bot.Commands.FormatBotResponse(PluginLocale.Strings.FormatBotAcceptedInvites(successCount, receivedInvites.Count));
 	}
 
-	private static async Task<string?> ResponseAcceptAllInvites(EAccess access, string botNames, ulong steamID = 0) {
+	private static async Task<string?> ResponseAcceptAllInvites(EBotUserAccess access, string botNames, ulong steamID = 0) {
 		if (!Enum.IsDefined(access)) {
-			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EAccess));
+			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EBotUserAccess));
 		}
 
 		ArgumentException.ThrowIfNullOrEmpty(botNames);
@@ -585,7 +585,7 @@ internal static class Commands {
 		HashSet<Bot>? bots = Bot.GetBots(botNames);
 
 		if ((bots == null) || (bots.Count == 0)) {
-			return access >= EAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
+			return access >= EBotUserAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
 		}
 
 		IList<string?> results = await Utilities.InParallel(bots.Select(bot => ResponseAcceptAllInvites(Interaction.Commands.GetProxyAccess(bot, access, steamID), bot))).ConfigureAwait(false);
@@ -595,11 +595,11 @@ internal static class Commands {
 		return responses.Count > 0 ? string.Join(Environment.NewLine, responses) : null;
 	}
 
-	private static async Task<string?> ResponseDeclineInvite(EAccess access, Bot bot, string targetsText) {
+	private static async Task<string?> ResponseDeclineInvite(EBotUserAccess access, Bot bot, string targetsText) {
 		ArgumentException.ThrowIfNullOrEmpty(targetsText);
 
-		if (access < EAccess.Master) {
-			return access > EAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
+		if (access < EBotUserAccess.Master) {
+			return access > EBotUserAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
 		}
 
 		if (!bot.IsConnectedAndLoggedOn) {
@@ -627,9 +627,9 @@ internal static class Commands {
 		return bot.Commands.FormatBotResponse(PluginLocale.Strings.FormatBotDeclinedInvites(successCount, pendingInvites.Count));
 	}
 
-	private static async Task<string?> ResponseDeclineInvite(EAccess access, string botNames, string targetsText, ulong steamID = 0) {
+	private static async Task<string?> ResponseDeclineInvite(EBotUserAccess access, string botNames, string targetsText, ulong steamID = 0) {
 		if (!Enum.IsDefined(access)) {
-			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EAccess));
+			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EBotUserAccess));
 		}
 
 		ArgumentException.ThrowIfNullOrEmpty(botNames);
@@ -641,7 +641,7 @@ internal static class Commands {
 		HashSet<Bot>? bots = Bot.GetBots(botNames);
 
 		if ((bots == null) || (bots.Count == 0)) {
-			return access >= EAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
+			return access >= EBotUserAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
 		}
 
 		IList<string?> results = await Utilities.InParallel(bots.Select(bot => ResponseDeclineInvite(Interaction.Commands.GetProxyAccess(bot, access, steamID), bot, targetsText))).ConfigureAwait(false);
@@ -651,9 +651,9 @@ internal static class Commands {
 		return responses.Count > 0 ? string.Join(Environment.NewLine, responses) : null;
 	}
 
-	private static async Task<string?> ResponseDeclineAllInvites(EAccess access, Bot bot) {
-		if (access < EAccess.Master) {
-			return access > EAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
+	private static async Task<string?> ResponseDeclineAllInvites(EBotUserAccess access, Bot bot) {
+		if (access < EBotUserAccess.Master) {
+			return access > EBotUserAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
 		}
 
 		if (!bot.IsConnectedAndLoggedOn) {
@@ -677,9 +677,9 @@ internal static class Commands {
 		return bot.Commands.FormatBotResponse(PluginLocale.Strings.FormatBotDeclinedInvites(successCount, receivedInvites.Count));
 	}
 
-	private static async Task<string?> ResponseDeclineAllInvites(EAccess access, string botNames, ulong steamID = 0) {
+	private static async Task<string?> ResponseDeclineAllInvites(EBotUserAccess access, string botNames, ulong steamID = 0) {
 		if (!Enum.IsDefined(access)) {
-			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EAccess));
+			throw new InvalidEnumArgumentException(nameof(access), (int) access, typeof(EBotUserAccess));
 		}
 
 		ArgumentException.ThrowIfNullOrEmpty(botNames);
@@ -691,7 +691,7 @@ internal static class Commands {
 		HashSet<Bot>? bots = Bot.GetBots(botNames);
 
 		if ((bots == null) || (bots.Count == 0)) {
-			return access >= EAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
+			return access >= EBotUserAccess.Master ? Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotNotFound, botNames)) : null;
 		}
 
 		IList<string?> results = await Utilities.InParallel(bots.Select(bot => ResponseDeclineAllInvites(Interaction.Commands.GetProxyAccess(bot, access, steamID), bot))).ConfigureAwait(false);
@@ -701,9 +701,9 @@ internal static class Commands {
 		return responses.Count > 0 ? string.Join(Environment.NewLine, responses) : null;
 	}
 
-	private static string? ResponseVersion(EAccess access) {
-		if (access < EAccess.FamilySharing) {
-			return access > EAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
+	private static string? ResponseVersion(EBotUserAccess access) {
+		if (access < EBotUserAccess.FamilySharing) {
+			return access > EBotUserAccess.None ? Interaction.Commands.FormatStaticResponse(Strings.ErrorAccessDenied) : null;
 		}
 
 		return Interaction.Commands.FormatStaticResponse(string.Format(CultureInfo.CurrentCulture, Strings.BotVersion, nameof(FriendsManagerPlugin), typeof(FriendsManagerPlugin).Assembly.GetName().Version));
